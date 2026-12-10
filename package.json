@@ -4,6 +4,9 @@
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "publishConfig": {
     "access": "public"
   },
@@ -15,16 +18,16 @@
   "license": "MIT",
   "description": "AdminForth image generation adapter for Google's Nano Banana (Gemini) image model.",
   "devDependencies": {
-    "adminforth": "^4.7.3",
-    "semantic-release": "^24.2.1",
-    "semantic-release-slack-bot": "^4.0.2"
+    "adminforth": "^4.28.3",
+    "semantic-release": "^25.0.9",
+    "semantic-release-slack-bot": "^4.0.2",
+    "typescript": "^7.0.2"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
-    "axios": "^1.9.0",
+    "axios": "^1.22.0",
     "file-type": "^20.5.0",
-    "form-data": "^4.0.5",
-    "typescript": "^5.8.3"
+    "form-data": "^4.0.6"
   },
   "peerDependencies": {
     "adminforth": "^4.7.3"
