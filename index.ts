@@ -60,7 +60,8 @@ export default class ImageGenerationAdapterNanoBanana implements ImageGeneration
     const knownRatios: Record<string, string> = {
       '1:1': '1:1', '16:9': '16:9', '9:16': '9:16',
       '4:3': '4:3', '3:4': '3:4', '3:2': '3:2', '2:3': '2:3',
-      '21:9': '21:9', '4:1': '4:1', '8:1': '8:1'
+      '21:9': '21:9', '4:1': '4:1', '8:1': '8:1',
+      '45:32': '4:3' // 1440x1024, Gemini has no closer ratio
     };
     const ratioKey = Object.keys(knownRatios).find(k => {
       const [rw, rh] = k.split(':').map(Number);
@@ -115,7 +116,8 @@ export default class ImageGenerationAdapterNanoBanana implements ImageGeneration
         responseModalities: ['Image'],
       };
 
-      if (extraParams) Object.assign(generationConfig, extraParams);
+      Object.assign(generationConfig, this.options.extraParams, extraParams);
+      generationConfig.imageConfig = { aspectRatio, imageSize, ...this.options.extraParams?.imageConfig, ...extraParams?.imageConfig };
 
       const result = await model.generateContent({
         contents,
