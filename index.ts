@@ -41,8 +41,8 @@ export default class ImageGenerationAdapterNanoBanana implements ImageGeneration
     const response = await fetch(url, {    
       redirect: 'manual'
     });
-    if (response.status >= 300 && response.status < 400) {
-      throw new Error(`Failed to fetch image from URL: ${url}, status: ${response.status}. Redirects are not allwed.`);
+    if (!response.ok) {
+      throw new Error(`Failed to fetch image from URL: ${url}, status: ${response.status}`);
     }
     const buffer = await response.arrayBuffer();
     const contentType = response.headers.get("content-type") || "image/jpeg";
