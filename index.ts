@@ -104,7 +104,7 @@ export default class ImageGenerationAdapterNanoBanana implements ImageGeneration
         role: 'user',
         parts: [
           ...imageParts,
-          { text: `Generate a new image based on the provided images: ${prompt}` }
+          { text: `Generate a new image${inputFiles.length ? ' based on the provided images' : ''}: ${prompt}` }
         ]
       }];
 
